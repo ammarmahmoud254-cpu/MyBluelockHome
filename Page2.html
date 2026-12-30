@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Lock // Command Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body id="top" data-theme="barou">
+    <canvas id="flow-canvas" class="flow-canvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-brand">BLUE LOCK <span>// AMMAR</span></div>
+
+        <div class="nav-links">
+            <a href="#top" class="nav-link active">Home</a>
+            <a href="#matchup" class="nav-link">Match Up</a>
+            <a href="#info" class="nav-link">Info</a>
+            <a href="#friends" class="nav-link">Friends</a>
+            <a href="#settings" class="nav-link">Settings</a>
+        </div>
+
+        <div class="nav-user">
+            <label for="avatar-file-input" class="avatar-trigger" title="Choose photo from gallery">
+                <img id="nav-avatar-img" class="avatar-img" alt="Profile" hidden>
+                <span id="nav-avatar-fallback" class="avatar-fallback">?</span>
+            </label>
+            <span id="welcome-user">Striker</span>
+            <button class="logout-btn" id="logout-btn" type="button">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="page-wrapper">
+        <section class="hero-section">
+            <div class="header">
+                <div class="profile-row">
+                    <label for="avatar-file-input" class="hero-avatar-box" title="Tap to pick from gallery">
+                        <img id="hero-avatar-img" class="hero-avatar-img" alt="Player profile photo" hidden>
+                        <span id="hero-avatar-fallback" class="hero-avatar-fallback">ADD PHOTO</span>
+                    </label>
+                    <input type="file" id="avatar-file-input" accept="image/*" hidden>
+                    <div class="profile-meta">
+                        <h1 class="site-title">Welcome To The Pitch ⚽</h1>
+                        <p class="intro-text">
+                            Logged in as <strong id="user-email">striker@bluelock.jp</strong><br>
+                            Theme: <strong id="active-theme-label">Barou</strong> · Voice: <strong id="active-voice-label">Barou</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="matchup" class="panel-section">
+            <h2 class="section-title">Match Up // Random Squad Divider</h2>
+            <p class="section-sub">Enter player names (one per line or separated by commas). Odd counts warn you, then still let you roll.</p>
+
+            <div class="matchup-builder">
+                <div class="builder-controls">
+                    <label for="player-names-input" class="form-label">Player Names (<span id="player-count">0</span>)</label>
+                    <textarea
+                        id="player-names-input"
+                        class="roster-textarea"
+                        rows="5"
+                        placeholder="Sae&#10;Rin&#10;Isagi&#10;Kaiser"
+                    ></textarea>
+
+                    <div class="builder-actions">
+                        <button type="button" class="ask-btn" id="roll-teams-btn">Roll Teams</button>
+                        <button type="button" class="secondary-btn" id="clear-names-btn">Clear</button>
+                    </div>
+
+                    <div class="fairness-warning" id="fairness-warning" hidden>
+                        <p id="fairness-text"></p>
+                        <button type="button" class="force-btn" id="continue-odd-btn">Continue Anyway</button>
+                    </div>
+                </div>
+
+                <div class="roll-stage" id="roll-stage" hidden>
+                    <div class="ego-ring">
+                        <div class="orbit-track" id="orbit-track"></div>
+                        <div class="ring-center">
+                            <span class="countdown-num" id="countdown-num">3</span>
+                            <span class="countdown-sub">LOCKING EGO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teams-output" id="teams-output" hidden>
+                    <div class="team-card team-a">
+                        <div class="team-header">
+                            <span class="badge">TEAM A</span>
+                            <span class="team-size" id="team-a-count">0P</span>
+                        </div>
+                        <ul class="team-list" id="team-a-list"></ul>
+                    </div>
+
+                    <div class="vs-divider">VS</div>
+
+                    <div class="team-card team-b">
+                        <div class="team-header">
+                            <span class="badge">TEAM B</span>
+                            <span class="team-size" id="team-b-count">0P</span>
+                        </div>
+                        <ul class="team-list" id="team-b-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info" class="panel-section">
+            <h2 class="section-title">Info // Ego Terminal</h2>
+
+            <div class="terminal-box">
+                <div class="chat-bubble typing-bubble" id="typing-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <div class="chat-bubble question-bubble" id="question-bubble">
+                    <div class="speaker-row">
+                        <span class="speaker-tag" id="speaker-tag">EGO SYSTEM // BAROU</span>
+                        <button type="button" class="voice-replay-btn" id="replay-voice-btn">Speak</button>
+                    </div>
+                    <p id="typewriter-text"></p>
+                </div>
+
+                <form class="ask-form" id="info-form">
+                    <input
+                        type="text"
+                        class="ask-input"
+                        id="info-input"
+                        placeholder="Write a character name..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="ask-btn">Send</button>
+                </form>
+                <p class="terminal-note" id="voice-status">Placeholder mode — input is ready for later.</p>
+            </div>
+        </section>
+
+        <section id="friends" class="panel-section">
+            <h2 class="section-title">Comms // Friends &amp; Chat</h2>
+            <p class="section-sub">Send friend requests by email or username. Once accepted, tap a friend to open direct chat.</p>
+
+            <div class="social-grid">
+                <div class="social-sidebar">
+                    <form class="friend-add-form" id="friend-add-form">
+                        <input
+                            type="text"
+                            id="friend-search-input"
+                            class="ask-input"
+                            placeholder="Friend's email or username..."
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="ask-btn">Add</button>
+                    </form>
+                    <p class="terminal-note" id="friend-status">Enter a registered player's email or username.</p>
+
+                    <div class="social-block">
+                        <span class="form-label">Incoming Requests (<span id="incoming-count">0</span>)</span>
+                        <ul class="social-list" id="incoming-requests-list"></ul>
+                    </div>
+
+                    <div class="social-block">
+                        <span class="form-label">Sent Requests (<span id="sent-count">0</span>)</span>
+                        <ul class="social-list" id="sent-requests-list"></ul>
+                    </div>
+
+                    <div class="social-block">
+                        <span class="form-label">Friends (<span id="friends-count">0</span>)</span>
+                        <ul class="social-list" id="friends-list"></ul>
+                    </div>
+                </div>
+
+                <div class="chat-panel">
+                    <div class="chat-header">
+                        <div>
+                            <span class="speaker-tag">DIRECT COMMS</span>
+                            <h3 class="chat-partner-name" id="chat-partner-name">Select a friend</h3>
+                        </div>
+                        <span class="chat-state" id="chat-state">OFFLINE</span>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <p class="chat-empty">Accept a friend request and pick a striker on the left to start chatting.</p>
+                    </div>
+
+                    <form class="chat-form" id="chat-form">
+                        <input
+                            type="text"
+                            id="chat-input"
+                            class="ask-input"
+                            placeholder="Type a message..."
+                            autocomplete="off"
+                            disabled
+                        >
+                        <button type="submit" class="ask-btn" id="chat-send-btn" disabled>Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="panel-section">
+            <h2 class="section-title">Settings // Ego Theme &amp; Voice</h2>
+            <p class="section-sub">Pick a Blue Lock background theme, Flow aura, and voice clip for the EGO SYSTEM prompt.</p>
+
+            <div class="settings-box">
+                <div class="settings-group">
+                    <span class="form-label">Profile Photo (Gallery)</span>
+                    <div class="photo-actions">
+                        <label for="avatar-file-input" class="secondary-btn photo-label-btn">Choose From Gallery</label>
+                        <button type="button" class="secondary-btn" id="remove-avatar-btn">Remove Photo</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <span class="form-label">Background Theme &amp; Flow (15 Strikers)</span>
+                    <div class="theme-grid" id="theme-grid">
+                        <button type="button" class="theme-btn" data-theme="sae">Itoshi Sae</button>
+                        <button type="button" class="theme-btn" data-theme="isagi">Isagi</button>
+                        <button type="button" class="theme-btn" data-theme="rin">Rin</button>
+                        <button type="button" class="theme-btn" data-theme="nagi">Nagi</button>
+                        <button type="button" class="theme-btn" data-theme="shidou">Shidou</button>
+                        <button type="button" class="theme-btn active" data-theme="barou">Barou</button>
+                        <button type="button" class="theme-btn" data-theme="hiori">Hiori</button>
+                        <button type="button" class="theme-btn" data-theme="kaiser">Kaiser</button>
+                        <button type="button" class="theme-btn" data-theme="lorenzo">Don Lorenzo</button>
+                        <button type="button" class="theme-btn" data-theme="aiku">Aiku</button>
+                        <button type="button" class="theme-btn" data-theme="yukimiya">Yukimiya</button>
+                        <button type="button" class="theme-btn" data-theme="kiyora">Kiyora</button>
+                        <button type="button" class="theme-btn" data-theme="bachira">Bachira</button>
+                        <button type="button" class="theme-btn" data-theme="karasu">Karasu</button>
+                        <button type="button" class="theme-btn" data-theme="kunigami">Kunigami</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label for="voice-actor-select" class="form-label">EGO SYSTEM Voice Clip</label>
+                    <div class="voice-row">
+                        <select id="voice-actor-select" class="voice-select">
+                            <option value="sae">Itoshi Sae (audio/sae.mp3)</option>
+                            <option value="isagi">Isagi (audio/isagi.mp3)</option>
+                            <option value="rin">Rin (audio/rin.mp3)</option>
+                            <option value="nagi">Nagi (audio/nagi.mp3)</option>
+                            <option value="shidou">Shidou (audio/shidou.mp3)</option>
+                            <option value="barou">Barou (audio/barou.mp3)</option>
+                            <option value="hiori">Hiori (audio/hiori.mp3)</option>
+                            <option value="kaiser">Kaiser (audio/kaiser.mp3)</option>
+                            <option value="lorenzo">Don Lorenzo (audio/lorenzo.mp3)</option>
+                            <option value="aiku">Aiku (audio/aiku.mp3)</option>
+                            <option value="yukimiya">Yukimiya (audio/yukimiya.mp3)</option>
+                            <option value="kiyora">Kiyora (audio/kiyora.mp3)</option>
+                            <option value="bachira">Bachira (audio/bachira.mp3)</option>
+                            <option value="karasu">Karasu (audio/karasu.mp3)</option>
+                            <option value="kunigami">Kunigami (audio/kunigami.mp3)</option>
+                        </select>
+                        <button type="button" class="ask-btn" id="test-voice-btn">Test Voice</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="creator-bar">
+            <span>Built By</span>
+            <span class="creator-name">Itoshi Sae (Ammar)</span>
+        </div>
+    </main>
+
+    <script src="Java2.js"></script>
+</body>
+</html>

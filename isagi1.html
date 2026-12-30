@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#041124">
+    <title>BLUE LOCK // YOICHI ISAGI SHRINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="isagi1.css">
+</head>
+<body data-flow="metavision">
+    <div class="isagi-unlock-overlay" id="isagi-unlock-overlay" aria-hidden="true">
+        <div class="puzzle-stage" id="puzzle-stage">
+            <canvas class="puzzle-burst-canvas" id="puzzle-burst-canvas"></canvas>
+            <div class="shockwave-ring" id="shockwave-ring"></div>
+
+            <!-- 6 Interlocking Jigsaw Pieces (SVG) -->
+            <svg class="jigsaw-piece jp-1" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                    <linearGradient id="puzzleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e0f2fe"/>
+                        <stop offset="45%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                </defs>
+                <path d="M8,18 H52 C52,4 74,4 74,18 H112 V54 C126,54 126,76 112,76 V112 H74 C74,98 52,98 52,112 H8 V76 C22,76 22,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="24">MV</text>
+            </svg>
+            <svg class="jigsaw-piece jp-2" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M8,18 H52 C52,32 74,32 74,18 H112 V54 C98,54 98,76 112,76 V112 H74 C74,126 52,126 52,112 H8 V76 C22,76 22,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="22">0→1</text>
+            </svg>
+            <svg class="jigsaw-piece jp-3" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M8,18 H52 C52,4 74,4 74,18 H112 V54 C126,54 126,76 112,76 V112 H74 C74,98 52,98 52,112 H8 V76 C-6,76 -6,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="24">✦</text>
+            </svg>
+            <svg class="jigsaw-piece jp-4" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M8,18 H52 C52,32 74,32 74,18 H112 V54 C126,54 126,76 112,76 V112 H74 C74,98 52,98 52,112 H8 V76 C22,76 22,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="24">◈</text>
+            </svg>
+            <svg class="jigsaw-piece jp-5" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M8,18 H52 C52,4 74,4 74,18 H112 V54 C98,54 98,76 112,76 V112 H74 C74,126 52,126 52,112 H8 V76 C22,76 22,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="24">⚡</text>
+            </svg>
+            <svg class="jigsaw-piece jp-6" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M8,18 H52 C52,32 74,32 74,18 H112 V54 C126,54 126,76 112,76 V112 H74 C74,98 52,98 52,112 H8 V76 C-6,76 -6,54 8,54 Z" fill="url(#puzzleGrad)" stroke="#e0f2fe" stroke-width="3"/>
+                <text x="60" y="69" text-anchor="middle" fill="#031326" font-weight="800" font-size="24">01</text>
+            </svg>
+
+            <div class="puzzle-core" id="puzzle-core">
+                <div class="puzzle-callout">
+                    <div class="puzzle-line" id="puzzle-line">ASSEMBLING PIECES...</div>
+                    <div class="puzzle-sub" id="puzzle-sub">METAVISION // 0 → 1</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="isagi-flow-canvas" class="isagi-flow-canvas" aria-hidden="true"></canvas>
+    <div class="isagi-vignette" aria-hidden="true"></div>
+
+    <main class="terminal-shell" id="terminal-shell">
+        <header class="top-nav">
+            <div>
+                <p class="eyebrow">EGO 01 // ADAPTABILITY ARCHIVE</p>
+                <h1 class="page-title">Yoichi Isagi</h1>
+            </div>
+            <div class="nav-links">
+                <a class="nav-pill ghost" href="Page2.html">Hub</a>
+            </div>
+        </header>
+
+        <section class="hero-stage" aria-live="polite">
+            <div class="portrait-col">
+                <div class="aura-orbit"></div>
+                <div class="aura-ring-inner"></div>
+                <div class="portrait-frame">
+                    <img
+                        id="isagi-img"
+                        src="assets/isagi.jpg"
+                        alt="Yoichi Isagi"
+                        onerror="this.style.display='none'; document.getElementById('isagi-fallback').classList.add('show');"
+                    >
+                    <div class="portrait-fallback" id="isagi-fallback">
+                        <span class="glyph-emblem">🧩</span>
+                        <strong>YOICHI ISAGI</strong>
+                        <small>Place photo at assets/isagi.jpg</small>
+                    </div>
+                    <div class="scan-beam"></div>
+                    <div class="frame-hud">MV // LOCKED</div>
+                </div>
+            </div>
+
+            <div class="hero-intel" id="spotlight-card"></div>
+        </section>
+
+        <!-- Info // Ego Terminal (Isagi Console) -->
+        <section class="ego-terminal-box" aria-label="Isagi Ego Terminal">
+            <div class="terminal-head">
+                <span class="terminal-speaker">EGO SYSTEM // YOICHI ISAGI</span>
+                <span class="terminal-status" id="isagi-terminal-status">BOARD ONLINE</span>
+            </div>
+            <p class="terminal-reply" id="isagi-terminal-reply">I fooled you, genius. Pick a piece—Metavision, Two-Gun Volley, or Egocentrism.</p>
+            <form class="terminal-form" id="isagi-terminal-form">
+                <input
+                    id="isagi-terminal-input"
+                    class="search-input"
+                    type="text"
+                    placeholder="Ask Isagi (e.g. metavision, volley, genius, puzzle)..."
+                    autocomplete="off"
+                >
+                <button class="chip active" type="submit">Send</button>
+            </form>
+            <div class="chip-rail quick-prompts" id="isagi-quick-prompts">
+                <button class="chip" type="button" data-q="genius">I Fooled You</button>
+                <button class="chip" type="button" data-q="metavision">Metavision</button>
+                <button class="chip" type="button" data-q="volley">Two-Gun Volley</button>
+                <button class="chip" type="button" data-q="egocentrism">Egocentrism</button>
+            </div>
+        </section>
+
+        <section class="controls-panel" aria-label="Isagi Console">
+            <div class="search-row">
+                <input
+                    id="ego-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Filter Isagi's weapons, flow, vision, mentality..."
+                    autocomplete="off"
+                >
+                <button class="chip clear-btn" id="ego-clear" type="button">Reset</button>
+                <button class="chip replay-btn" id="replay-anim-btn" type="button">Replay Text</button>
+                <button class="chip replay-btn" id="replay-unlock-btn" type="button">Re-Puzzle</button>
+            </div>
+
+            <div class="chip-rail" id="isagi-tabs" role="group" aria-label="Isagi Modules">
+                <button class="chip active" type="button" data-section="weapons" data-flow="metavision">Weapons</button>
+                <button class="chip" type="button" data-section="flow" data-flow="grid">Flow Aura</button>
+                <button class="chip" type="button" data-section="mentality" data-flow="devour">Mentality</button>
+                <button class="chip" type="button" data-section="quotes" data-flow="metavision">Quotes</button>
+            </div>
+        </section>
+
+        <div class="isagi-override" id="isagi-override">
+            <span class="override-dot" aria-hidden="true"></span>
+            <span id="isagi-override-text">EGO LOCK // YOICHI ISAGI BOARD ACTIVE</span>
+        </div>
+
+        <section class="roster-grid" id="isagi-cards" aria-label="Isagi Modules"></section>
+    </main>
+
+    <script src="isagi1.js"></script>
+</body>
+</html>

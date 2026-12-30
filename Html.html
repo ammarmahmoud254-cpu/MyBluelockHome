@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To My Home // Itoshi Sae (Ammar)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="site-title">Welcome To My Home ⚽</h1>
+        <p class="intro-text">
+            This Page About Myself and My people i love please<br>
+            don't hate what i have been making and hate it as much as you want
+        </p>
+    </div>
+
+    <div class="auth-card">
+        <input type="radio" name="auth-mode" id="mode-login" class="mode-radio" checked>
+        <input type="radio" name="auth-mode" id="mode-signup" class="mode-radio">
+        <input type="radio" name="auth-mode" id="mode-forgot" class="mode-radio">
+
+        <div class="switcher">
+            <div class="switcher-indicator"></div>
+            <label for="mode-login" class="tab-label">Login</label>
+            <label for="mode-signup" class="tab-label">Sign Up</label>
+        </div>
+
+        <div class="panels-viewport">
+            <div class="auth-section login-section">
+                <h2 class="auth-title">Login // Ego Entry</h2>
+                <form class="auth-form login-form" id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input class="form-input" type="email" id="login-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input class="form-input" type="password" id="login-password" name="password" required>
+                    </div>
+                    <div class="form-row-link">
+                        <label for="mode-forgot" class="forgot-link">Forgot Password?</label>
+                    </div>
+                    <p class="status-msg" id="login-msg"></p>
+                    <div class="form-actions">
+                        <button class="submit-btn login-btn" type="submit">Enter Pitch</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="auth-section signup-section">
+                <h2 class="auth-title">Sign Up // New Striker</h2>
+                <form class="auth-form signup-form" id="signup-form">
+                    <div class="form-group">
+                        <label class="form-label" for="signup-username">Username</label>
+                        <input class="form-input" type="text" id="signup-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-email">Email</label>
+                        <input class="form-input" type="email" id="signup-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-password">Password</label>
+                        <input class="form-input" type="password" id="signup-password" name="password" required>
+                    </div>
+                    <p class="status-msg" id="signup-msg"></p>
+                    <div class="form-actions">
+                        <button class="submit-btn signup-btn" type="submit">Register Ego</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="auth-section forgot-section">
+                <h2 class="auth-title">Reset // New Passkey</h2>
+                <form class="auth-form forgot-form" id="forgot-form">
+                    <div class="form-group">
+                        <label class="form-label" for="forgot-email">Registered Email</label>
+                        <input class="form-input" type="email" id="forgot-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="forgot-new-password">New Password</label>
+                        <input class="form-input" type="password" id="forgot-new-password" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="forgot-confirm-password">Confirm Password</label>
+                        <input class="form-input" type="password" id="forgot-confirm-password" name="confirmPassword" required>
+                    </div>
+                    <p class="status-msg" id="forgot-msg"></p>
+                    <div class="form-actions">
+                        <button class="submit-btn forgot-btn" type="submit">Update Password</button>
+                    </div>
+                    <div class="form-row-link center-link">
+                        <label for="mode-login" class="forgot-link">Back To Login</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="creator-bar">
+            <span>Built By</span>
+            <span class="creator-name">Itoshi Sae (Ammar)</span>
+        </div>
+    </div>
+
+    <script src="Java.js"></script>
+</body>
+</html>

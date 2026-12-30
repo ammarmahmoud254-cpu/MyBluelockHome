@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0518">
+    <title>BLUE LOCK // DON LORENZO SHRINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="don.css">
+</head>
+<body data-flow="vault">
+    <div class="don-unlock-overlay" id="don-unlock-overlay" aria-hidden="true">
+        <div class="jaw-stage" id="jaw-stage">
+            <div class="jaw-halo"></div>
+
+            <!-- Sculpted Upper Dental Arch (Real Teeth Geometry) -->
+            <svg class="dental-arch dental-upper" viewBox="0 0 420 128" aria-hidden="true">
+                <defs>
+                    <linearGradient id="goldEnamel" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fffbeb"/>
+                        <stop offset="28%" stop-color="#fde047"/>
+                        <stop offset="68%" stop-color="#eab308"/>
+                        <stop offset="100%" stop-color="#78350f"/>
+                    </linearGradient>
+                    <linearGradient id="gumPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3b0764"/>
+                        <stop offset="100%" stop-color="#140424"/>
+                    </linearGradient>
+                </defs>
+                <path d="M18,22 Q210,-12 402,22 L392,58 Q210,30 28,58 Z" fill="url(#gumPurple)" stroke="#facc15" stroke-width="2"/>
+                <g stroke="#5c2d0c" stroke-width="1.5" stroke-linejoin="round">
+                    <path d="M36,52 L64,46 L68,94 Q54,104 42,92 Z" fill="url(#goldEnamel)"/>
+                    <path d="M70,45 L102,40 L106,102 Q88,113 74,100 Z" fill="url(#goldEnamel)"/>
+                    <path d="M108,39 L142,36 L145,108 Q127,118 112,106 Z" fill="url(#goldEnamel)"/>
+                    <path d="M148,35 L178,33 L180,113 Q164,121 151,112 Z" fill="url(#goldEnamel)"/>
+                    <path d="M183,33 L209,32 L209,118 Q196,124 184,116 Z" fill="url(#goldEnamel)"/>
+                    <path d="M211,32 L237,33 L236,116 Q224,124 211,118 Z" fill="url(#goldEnamel)"/>
+                    <path d="M242,33 L272,35 L269,112 Q256,121 240,113 Z" fill="url(#goldEnamel)"/>
+                    <path d="M278,36 L312,39 L308,106 Q293,118 275,108 Z" fill="url(#goldEnamel)"/>
+                    <path d="M318,40 L350,45 L346,100 Q332,113 314,102 Z" fill="url(#goldEnamel)"/>
+                    <path d="M356,46 L384,52 L378,92 Q366,104 352,94 Z" fill="url(#goldEnamel)"/>
+                </g>
+            </svg>
+
+            <div class="jaw-callout">
+                <div class="jaw-line" id="jaw-line">YO MICHAEL...</div>
+                <div class="jaw-sub" id="jaw-sub">REAL GOLD GRILL LOCKED</div>
+            </div>
+
+            <!-- Sculpted Lower Dental Arch (Real Teeth Geometry) -->
+            <svg class="dental-arch dental-lower" viewBox="0 0 420 128" aria-hidden="true">
+                <path d="M28,70 Q210,98 392,70 L402,106 Q210,140 18,106 Z" fill="url(#gumPurple)" stroke="#facc15" stroke-width="2"/>
+                <g stroke="#5c2d0c" stroke-width="1.5" stroke-linejoin="round">
+                    <path d="M42,36 Q54,24 68,34 L64,82 L36,76 Z" fill="url(#goldEnamel)"/>
+                    <path d="M74,28 Q88,15 106,26 L102,88 L70,83 Z" fill="url(#goldEnamel)"/>
+                    <path d="M112,22 Q127,10 145,20 L142,92 L108,89 Z" fill="url(#goldEnamel)"/>
+                    <path d="M151,16 Q164,7 180,15 L178,95 L148,93 Z" fill="url(#goldEnamel)"/>
+                    <path d="M184,12 Q196,4 209,10 L209,96 L183,95 Z" fill="url(#goldEnamel)"/>
+                    <path d="M211,10 Q224,4 236,12 L237,95 L211,96 Z" fill="url(#goldEnamel)"/>
+                    <path d="M240,15 Q256,7 269,16 L272,93 L242,95 Z" fill="url(#goldEnamel)"/>
+                    <path d="M275,20 Q293,10 308,22 L312,89 L278,92 Z" fill="url(#goldEnamel)"/>
+                    <path d="M314,26 Q332,15 346,28 L350,83 L318,88 Z" fill="url(#goldEnamel)"/>
+                    <path d="M352,34 Q366,24 378,36 L384,76 L356,82 Z" fill="url(#goldEnamel)"/>
+                </g>
+            </svg>
+
+            <div class="gold-shine" id="gold-shine"></div>
+        </div>
+    </div>
+
+    <canvas id="don-flow-canvas" class="don-flow-canvas" aria-hidden="true"></canvas>
+    <div class="don-vignette" aria-hidden="true"></div>
+
+    <main class="terminal-shell" id="terminal-shell">
+        <header class="top-nav">
+            <div>
+                <p class="eyebrow">NG11 // UBERS CB EXCLUSIVE ARCHIVE</p>
+                <h1 class="page-title">Don Lorenzo</h1>
+            </div>
+            <div class="nav-links">
+                <a class="nav-pill ghost" href="Page2.html">Hub</a>
+            </div>
+        </header>
+
+        <section class="hero-stage" aria-live="polite">
+            <div class="portrait-col">
+                <div class="aura-orbit"></div>
+                <div class="aura-ring-inner"></div>
+                <div class="portrait-frame">
+                    <img
+                        id="don-img"
+                        src="assets/don.jpg"
+                        alt="Don Lorenzo"
+                        onerror="this.style.display='none'; document.getElementById('don-fallback').classList.add('show');"
+                    >
+                    <div class="portrait-fallback" id="don-fallback">
+                        <span class="glyph-emblem">🦷</span>
+                        <strong>DON LORENZO</strong>
+                        <small>Place photo at assets/don.jpg</small>
+                    </div>
+                    <div class="scan-beam"></div>
+                    <div class="frame-hud">NG11 // $LOCKED</div>
+                </div>
+            </div>
+
+            <div class="hero-intel" id="spotlight-card"></div>
+        </section>
+
+        <!-- Info // Ego Terminal (Don Lorenzo Vault Console) -->
+        <section class="ego-terminal-box" aria-label="Don Lorenzo Ego Terminal">
+            <div class="terminal-head">
+                <span class="terminal-speaker">EGO SYSTEM // DON LORENZO</span>
+                <span class="terminal-status" id="don-terminal-status">VAULT ONLINE</span>
+            </div>
+            <p class="terminal-reply" id="don-terminal-reply">Yo Michael... type a topic or lock onto my teeth, dribble, or toll.</p>
+            <form class="terminal-form" id="don-terminal-form">
+                <input
+                    id="don-terminal-input"
+                    class="search-input"
+                    type="text"
+                    placeholder="Ask Don (e.g. don lorenzo, michael, teeth, zombie, money)..."
+                    autocomplete="off"
+                >
+                <button class="chip active" type="submit">Send</button>
+            </form>
+            <div class="chip-rail quick-prompts" id="don-quick-prompts">
+                <button class="chip" type="button" data-q="michael">Yo Michael</button>
+                <button class="chip" type="button" data-q="teeth">Golden Teeth</button>
+                <button class="chip" type="button" data-q="zombie">Zombie Dribble</button>
+                <button class="chip" type="button" data-q="money">Vault Toll</button>
+            </div>
+        </section>
+
+        <section class="controls-panel" aria-label="Don Lorenzo Console">
+            <div class="search-row">
+                <input
+                    id="ego-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Filter Don's zombie dribble, ace lock, gold flow, quotes..."
+                    autocomplete="off"
+                >
+                <button class="chip clear-btn" id="ego-clear" type="button">Reset</button>
+                <button class="chip replay-btn" id="replay-anim-btn" type="button">Replay Text</button>
+                <button class="chip replay-btn" id="replay-unlock-btn" type="button">Re-Bite</button>
+            </div>
+
+            <div class="chip-rail" id="don-tabs" role="group" aria-label="Don Lorenzo Modules">
+                <button class="chip active" type="button" data-section="weapons" data-flow="vault">Weapons</button>
+                <button class="chip" type="button" data-section="flow" data-flow="bullion">Flow Aura</button>
+                <button class="chip" type="button" data-section="mentality" data-flow="fang">Mentality</button>
+                <button class="chip" type="button" data-section="quotes" data-flow="vault">Quotes</button>
+            </div>
+        </section>
+
+        <div class="don-override" id="don-override">
+            <span class="override-dot" aria-hidden="true"></span>
+            <span id="don-override-text">EGO LOCK // DON LORENZO VAULT ACTIVE</span>
+        </div>
+
+        <section class="roster-grid" id="don-cards" aria-label="Don Lorenzo Modules"></section>
+    </main>
+
+    <script src="don.js"></script>
+</body>
+</html>

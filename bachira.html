@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#181103">
+    <title>BLUE LOCK // MEGURU BACHIRA SHRINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bachira.css">
+</head>
+<body data-flow="monster">
+    <div class="bachira-unlock-overlay" id="bachira-unlock-overlay" aria-hidden="true">
+        <div class="monster-stage" id="monster-stage">
+            <canvas class="monster-burst-canvas" id="monster-burst-canvas"></canvas>
+            <div class="impact-ring" id="impact-ring"></div>
+
+            <!-- Orbiting Bees & Monster Ring -->
+            <div class="bee-orbit" id="bee-orbit" aria-hidden="true">
+                <span class="bee-node bn-1">🐝</span>
+                <span class="bee-node bn-2">👾</span>
+                <span class="bee-node bn-3">🐝</span>
+                <span class="bee-node bn-4">⚡</span>
+                <span class="bee-node bn-5">🐝</span>
+                <span class="bee-node bn-6">👾</span>
+            </div>
+
+            <!-- Soccer Ball Shot Into the Monster Core -->
+            <div class="ball-projectile" id="ball-projectile" aria-hidden="true">⚽</div>
+
+            <div class="monster-core" id="monster-core">
+                <div class="monster-eyes" aria-hidden="true">◉ &nbsp; ◉</div>
+                <div class="monster-line" id="monster-line">DON'T BE SCARED</div>
+                <div class="monster-sub" id="monster-sub">MONSTER // BALL IMPACT</div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="bachira-flow-canvas" class="bachira-flow-canvas" aria-hidden="true"></canvas>
+    <div class="bachira-vignette" aria-hidden="true"></div>
+
+    <main class="terminal-shell" id="terminal-shell">
+        <header class="top-nav">
+            <div>
+                <p class="eyebrow">EGO 08 // MONSTER DRIBBLE ARCHIVE</p>
+                <h1 class="page-title">Meguru Bachira</h1>
+            </div>
+            <div class="nav-links">
+                <a class="nav-pill ghost" href="Page2.html">Hub</a>
+            </div>
+        </header>
+
+        <section class="hero-stage" aria-live="polite">
+            <div class="portrait-col">
+                <div class="aura-orbit"></div>
+                <div class="aura-ring-inner"></div>
+                <div class="portrait-frame">
+                    <img
+                        id="bachira-img"
+                        src="assets/bachira.jpg"
+                        alt="Meguru Bachira"
+                        onerror="this.style.display='none'; document.getElementById('bachira-fallback').classList.add('show');"
+                    >
+                    <div class="portrait-fallback" id="bachira-fallback">
+                        <span class="glyph-emblem">🐝</span>
+                        <strong>MEGURU BACHIRA</strong>
+                        <small>Place photo at assets/bachira.jpg</small>
+                    </div>
+                    <div class="scan-beam"></div>
+                    <div class="frame-hud">BEE // LOCKED</div>
+                </div>
+            </div>
+
+            <div class="hero-intel" id="spotlight-card"></div>
+        </section>
+
+        <!-- Info // Ego Terminal (Bachira Console) -->
+        <section class="ego-terminal-box" aria-label="Bachira Ego Terminal">
+            <div class="terminal-head">
+                <span class="terminal-speaker">EGO SYSTEM // MEGURU BACHIRA</span>
+                <span class="terminal-status" id="bachira-terminal-status">MONSTER AWAKE</span>
+            </div>
+            <p class="terminal-reply" id="bachira-terminal-reply">Don't be scared. The monster just wants to play—pick a dribble, a cross, or a spark.</p>
+            <form class="terminal-form" id="bachira-terminal-form">
+                <input
+                    id="bachira-terminal-input"
+                    class="search-input"
+                    type="text"
+                    placeholder="Ask Bachira (e.g. scared, monster, dribble, bee)..."
+                    autocomplete="off"
+                >
+                <button class="chip active" type="submit">Send</button>
+            </form>
+            <div class="chip-rail quick-prompts" id="bachira-quick-prompts">
+                <button class="chip" type="button" data-q="scared">Don't Be Scared</button>
+                <button class="chip" type="button" data-q="monster">Monster</button>
+                <button class="chip" type="button" data-q="dribble">Bee Dribble</button>
+                <button class="chip" type="button" data-q="pass">Ginger Cross</button>
+            </div>
+        </section>
+
+        <section class="controls-panel" aria-label="Bachira Console">
+            <div class="search-row">
+                <input
+                    id="ego-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Filter Bachira's dribbles, monster flow, passes, quotes..."
+                    autocomplete="off"
+                >
+                <button class="chip clear-btn" id="ego-clear" type="button">Reset</button>
+                <button class="chip replay-btn" id="replay-anim-btn" type="button">Replay Text</button>
+                <button class="chip replay-btn" id="replay-unlock-btn" type="button">Re-Shot</button>
+            </div>
+
+            <div class="chip-rail" id="bachira-tabs" role="group" aria-label="Bachira Modules">
+                <button class="chip active" type="button" data-section="weapons" data-flow="monster">Weapons</button>
+                <button class="chip" type="button" data-section="flow" data-flow="swarm">Flow Aura</button>
+                <button class="chip" type="button" data-section="mentality" data-flow="chaos">Mentality</button>
+                <button class="chip" type="button" data-section="quotes" data-flow="monster">Quotes</button>
+            </div>
+        </section>
+
+        <div class="bachira-override" id="bachira-override">
+            <span class="override-dot" aria-hidden="true"></span>
+            <span id="bachira-override-text">EGO LOCK // MEGURU BACHIRA SWARM ACTIVE</span>
+        </div>
+
+        <section class="roster-grid" id="bachira-cards" aria-label="Bachira Modules"></section>
+    </main>
+
+    <script src="bachira.js"></script>
+</body>
+</html>
